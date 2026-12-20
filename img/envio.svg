@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+<defs>
+<radialGradient id="bg" cx="38%" cy="22%" r="95%"><stop offset="0" stop-color="#FBE3E1"/><stop offset="1" stop-color="#E9B4B2"/></radialGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B07E"/><stop offset="1" stop-color="#C79B68"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08F5B"/><stop offset="1" stop-color="#A97A49"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C6E40"/><stop offset="1" stop-color="#875D34"/></linearGradient>
+<filter id="soft" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<path id="arc" d="M -78 0 A 78 78 0 1 1 78 0 A 78 78 0 1 1 -78 0"/>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/>
+<!-- floor shadow -->
+<ellipse cx="800" cy="905" rx="560" ry="70" fill="#9b5f5c" opacity=".28" filter="url(#soft)"/>
+<g>
+ <!-- box: top face -->
+ <polygon id="t" points="330,520 860,410 1290,520 760,650" fill="url(#top)"/>
+ <!-- front face -->
+ <polygon points="330,520 760,650 760,900 330,760" fill="url(#front)"/>
+ <!-- side face -->
+ <polygon points="760,650 1290,520 1290,760 760,900" fill="url(#side)"/>
+ <!-- grain -->
+ <polygon points="330,520 860,410 1290,520 1290,760 760,900 330,760" fill="#fff" filter="url(#grain)"/>
+ <!-- lid seam on top -->
+ <polyline points="545,465 1075,575" fill="none" stroke="#9E7447" stroke-width="3" opacity=".7"/>
+ <!-- tape along seam over front -->
+ <polygon points="530,468 560,462 1090,572 1060,580" fill="#B8895A" opacity=".55"/>
+ <!-- edge highlights -->
+ <polyline points="330,520 760,650 1290,520" fill="none" stroke="#E8C79C" stroke-width="3"/>
+ <line x1="760" y1="650" x2="760" y2="900" stroke="#7d5530" stroke-width="2" opacity=".6"/>
+ <!-- printed mono stamp on side -->
+ <g transform="matrix(0.94,-0.23,0,1,930,700)" fill="#5a4024" opacity=".55">
+  <rect x="0" y="0" width="40" height="52" rx="9"/><circle cx="20" cy="14" r="5" fill="#9C6E40"/>
+  <text x="20" y="44" text-anchor="middle" font-family="Jost,Arial" font-weight="600" font-size="22" fill="#9C6E40">M</text>
+  <text x="54" y="38" font-family="Jost,Arial" font-weight="600" font-size="36">MedCard</text>
+  <text x="0" y="86" font-family="Jost,Arial" font-weight="500" font-size="17" letter-spacing="1">FRÁGIL · CARTÕES DE ESTUDO</text>
+ </g>
+ <!-- printed slogan on front -->
+ <g transform="matrix(0.94,0.28,0,1,380,700)"><text font-family="Fraunces,Georgia,serif" font-style="italic" font-size="30" fill="#5a4024" opacity=".6">Menos páginas, mais memória.</text></g>
+</g>
+<!-- seal sticker on top, over the seam (skewed to top plane) -->
+<g transform="matrix(1.04,0.28,-1.08,0.23,812,530)">
+ <circle r="112" fill="#7d5530" opacity=".25" transform="translate(6,10)"/>
+ <circle r="112" fill="#CBD5AE"/>
+ <circle r="100" fill="none" stroke="#F9D0CE" stroke-width="3"/>
+ <circle r="58" fill="#F9D0CE"/>
+ <rect x="-26" y="-34" width="52" height="66" rx="12" fill="#CBD5AE"/>
+ <circle cx="0" cy="-19" r="7" fill="#F9D0CE"/>
+ <text x="0" y="22" text-anchor="middle" font-family="Jost,Arial" font-weight="600" font-size="32" fill="#F9D0CE">M</text>
+ <text font-family="Jost,Arial" font-weight="600" font-size="20" fill="#4B5530"><textPath href="#arc" textLength="478" lengthAdjust="spacing">MENOS PÁGINAS · MAIS MEMÓRIA ·</textPath></text>
+ <ellipse cx="-50" cy="-62" rx="40" ry="12" fill="#fff" opacity=".22" transform="rotate(-30 -50 -62)"/>
+</g>
+<!-- small loose sticker sheet, front-left on floor -->
+<g transform="translate(1150,860) rotate(-12)">
+ <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#9b5f5c" opacity=".22" transform="translate(6,8)"/>
+ <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#FAF6EC"/>
+ <circle cx="-48" cy="0" r="26" fill="#CBD5AE"/><circle cx="-48" cy="0" r="14" fill="#F9D0CE"/>
+ <circle cx="8" cy="0" r="26" fill="#F297A0"/><rect x="-1" y="-12" width="18" height="24" rx="5" fill="#F9D0CE"/>
+ <circle cx="62" cy="0" r="22" fill="#F9D0CE"/><circle cx="62" cy="0" r="10" fill="#CBD5AE"/>
+</g>
+</svg>

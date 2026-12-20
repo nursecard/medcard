@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedCard</title>
+<meta name="claude:search" content="Loja online da MedCard, marca de flashcards físicos de bolso para estudantes de Medicina, no formato de cartão de crachá. A pessoa conhece o produto, escolhe o Kit Básico ou coleções, monta a sacola e finaliza o pedido com Pix ou cartão. Visual papelaria retrô delicado em verde sálvia, rosa claro e coral, como uma landing page de e-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--salvia:#CBD5AE;--salvia2:#93A174;--rosa:#F9D0CE;--coral:#F297A0;--coralD:#E0707C;--creme:#F3EBD8;--papel:#FAF6EC;--oliva:#4B5530;--sub:#5f6a45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--creme)}
+body{margin:0;background:var(--creme);color:var(--oliva);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.it{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--sub);max-width:60ch}
+button,.btn{font:600 16px/1 Jost,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:48px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-c{background:var(--coral);color:var(--oliva)}
+.btn-c:hover{background:var(--coralD)}
+.btn-o{background:var(--oliva);color:var(--creme)}
+.btn-l{background:transparent;color:var(--oliva);box-shadow:inset 0 0 0 2px var(--oliva)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--salvia);border-bottom:6px solid var(--rosa)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 26px/1 Jost,sans-serif;letter-spacing:-.01em}
+.logo img{height:38px;width:auto}
+nav .links{display:flex;gap:22px;margin-inline-start:auto;font:500 16px Jost,sans-serif}
+nav .links a{text-decoration:none}
+nav .links a:hover{text-decoration:underline}
+.bag{background:var(--oliva);color:var(--creme);padding:0 18px;min-height:44px}
+.bag b{background:var(--coral);color:var(--oliva);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:14px}
+@media(max-width:760px){nav .links{display:none}.bag{margin-inline-start:auto}}
+
+/* hero */
+.hero{background:var(--salvia);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;align-items:stretch}
+.hero .txt{padding:clamp(40px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(44px,6.4vw,80px);font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.hero .lead{color:var(--oliva);font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--oliva);color:var(--creme);font:500 15px Jost,sans-serif;border-radius:999px;padding:7px 16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;background:#f2c7c5;position:relative;overflow:hidden;min-height:420px}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero figure .pre{height:auto;position:absolute;right:clamp(12px,4vw,40px);bottom:clamp(12px,4vw,40px);width:clamp(110px,16vw,170px);transform:rotate(-8deg);filter:drop-shadow(0 8px 14px rgba(75,85,48,.25))}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero figure{min-height:0;aspect-ratio:4/3.4}}
+
+/* stripes divider */
+.stripes{height:22px;background:repeating-linear-gradient(90deg,var(--salvia) 0 22px,var(--creme) 22px 44px)}
+
+/* como funciona */
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.how .spec{display:grid;gap:14px;margin-top:28px}
+.spec div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:2px dashed #d9cfb5}
+.spec b{font:600 30px/1 Jost,sans-serif;color:var(--oliva)}
+.cardart{background:var(--rosa);border-radius:28px;padding:clamp(20px,4vw,44px);display:grid;place-items:center}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
+
+/* loja */
+.shop{background:var(--papel)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.kit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--salvia);border-radius:28px;overflow:hidden;margin-bottom:28px}
+.kit img{width:100%;height:100%;object-fit:cover}
+.kit .in{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.tag{align-self:flex-start;background:var(--coral);color:var(--oliva);font:600 14px Jost,sans-serif;border-radius:999px;padding:6px 14px}
+.price{font:600 40px/1 Jost,sans-serif}
+.price small{font:400 15px "DM Sans",sans-serif;display:block;margin-top:8px;color:var(--oliva)}
+.kit ul{margin:0;padding-left:20px}
+@media(max-width:860px){.kit{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+@media(max-width:500px){.col .row{flex-wrap:wrap}.col .row button{width:100%}.col .top{height:60px}}
+.col{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 #e6dcc3}
+.col .top{height:74px;padding:14px 18px;font:600 26px/1 Jost,sans-serif;display:flex;justify-content:space-between;align-items:start;position:relative}
+.col .top i{width:18px;height:6px;border-radius:3px;background:var(--papel);position:absolute;left:50%;top:12px;translate:-50% 0}
+.col .top span{font:500 14px Jost,sans-serif;letter-spacing:.02em}
+.col .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.col .bd p{color:var(--sub);font-size:15px}
+.col .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.col .row b{font:600 20px Jost,sans-serif}
+.col button{min-height:44px;padding:0 16px;font-size:15px}
+.soon{background:var(--creme);color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin-top:18px}
+
+/* acessórios */
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:32px}
+.acc article{background:var(--papel);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.acc svg{width:64px;height:64px}
+
+/* entrega */
+.ship{background:var(--rosa)}
+.shipg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.shipg img{border-radius:28px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.steps li{background:var(--papel);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.steps li>span{width:44px;height:44px;border-radius:50%;background:var(--salvia);display:grid;place-items:center;font:600 18px Jost,sans-serif}
+.steps b{font-family:Jost,sans-serif;font-weight:600;font-size:17px}
+@media(max-width:860px){.shipg{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+details{border-top:2px dashed #d9cfb5;padding:4px 0}
+details:last-child{border-bottom:2px dashed #d9cfb5}
+summary{cursor:pointer;font:600 19px/1.3 Jost,sans-serif;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:26px;line-height:.8;color:var(--salvia2)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--sub);max-width:65ch}
+
+/* footer */
+footer{background:var(--salvia);padding:48px max(5vw,16px) 36px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h3{font-size:17px;margin-bottom:10px}
+footer p,footer a{font-size:15px}
+footer .small{grid-column:1/-1;border-top:2px solid rgba(75,85,48,.25);padding-top:18px;font-size:14px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(75,85,48,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--papel);z-index:50;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(75,85,48,.15)}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible}
+.dh{background:var(--salvia);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.dh h3{font-size:22px}
+.x{background:var(--papel);color:var(--oliva);width:44px;min-height:44px;padding:0;font-size:22px}
+.db{padding:18px 20px;overflow:auto;flex:1;display:grid;gap:14px;align-content:start}
+.item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px}
+.item i{width:14px;height:40px;border-radius:4px}
+.item b{font-family:Jost,sans-serif;font-weight:600}
+.item small{display:block;color:var(--sub);font-size:14px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;min-height:36px;padding:0;background:var(--creme);color:var(--oliva);font-size:18px}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.empty{text-align:center;padding:32px 8px;color:var(--sub)}
+.empty img{width:72px;margin:0 auto 14px}
+.tot{display:grid;gap:6px;background:var(--creme);border-radius:16px;padding:14px 16px}
+.tot div{display:flex;justify-content:space-between;gap:10px}
+.tot .big{font:600 22px Jost,sans-serif}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input,select{font:16px "DM Sans",sans-serif;color:var(--oliva);background:#fff;border:2px solid #e2d8bf;border-radius:12px;min-height:48px;padding:0 14px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pay label{background:#fff;border:2px solid #e2d8bf;border-radius:14px;padding:12px;cursor:pointer;font-weight:500}
+.pay label:has(input:checked){border-color:var(--oliva);background:var(--creme)}
+.pay input{width:auto;min-height:0;accent-color:var(--oliva)}
+.pay b{font-family:Jost,sans-serif;font-size:16px}
+.df{padding:16px 20px;border-top:2px dashed #d9cfb5;display:grid;gap:10px}
+.done{background:#fff;border-radius:16px;padding:18px;display:grid;gap:12px}
+.done pre{white-space:pre-wrap;font:14px/1.5 "DM Sans",sans-serif;background:var(--creme);border-radius:12px;padding:12px;margin:0}
+.calc{background:var(--papel);border-radius:20px;padding:18px;margin-top:20px;display:grid;gap:12px}
+.calc form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid #e2d8bf;border-radius:14px;padding:10px 14px;font-weight:500;cursor:pointer}
+.opt:has(input:checked){border-color:var(--oliva);background:var(--creme)}
+.opt input{width:auto;min-height:0;accent-color:var(--oliva)}
+.opt b{font-family:Jost,sans-serif}
+.msg{font-size:14px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--oliva);color:var(--creme);padding:12px 20px;border-radius:999px;font:500 15px Jost,sans-serif;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="MedCard, início"><img src="img/simbolo-inv.png" alt="">MedCard</a>
+    <div class="links">
+      <a href="#como">Como é</a>
+      <a href="#loja">Loja</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#duvidas">Dúvidas</a>
+    </div>
+    <button class="bag" id="openBag" aria-label="Abrir sacola">Sacola <b id="bagN">0</b></button>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="txt">
+    <h1>Menos páginas, mais memória.</h1>
+    <p class="lead">Flashcards de bolso para estudantes de Medicina, no formato de cartão de crachá. Do ciclo básico ao internato, pendurados no jaleco.</p>
+    <div class="chips"><span class="chip">Feito para estudar</span><span class="chip">Delicado e prático</span><span class="chip">Colecionável</span></div>
+    <div class="cta">
+      <a class="btn btn-c" href="#loja">Garantir meu Kit Básico</a>
+      <a class="btn btn-l" href="#como">Ver como é</a>
+    </div>
+  </div>
+  <figure>
+    <img src="img/cracha.webp" alt="Cartões MedCard da coleção Anamnese presos por um mosquetão num cordão verde sálvia">
+    <img class="pre" src="img/selo.webp" alt="Selo MedCard: menos páginas, mais memória">
+  </figure>
+</header>
+<div class="stripes" aria-hidden="true"></div>
+
+<section class="band" id="como">
+  <div class="wrap how">
+    <div>
+      <h2>O resumo que vai com você para o plantão</h2>
+      <p class="lead" style="margin-top:16px">Cada cartão explica o conceito primeiro e depois os detalhes que a gente esquece na hora. Tópicos objetivos, ilustrações que ajudam a lembrar e a fonte brasileira impressa em cada lado.</p>
+      <div class="spec">
+        <div><b>60×90</b><p>milímetros, cantos arredondados e rasgo de crachá para prender no mosquetão.</p></div>
+        <div><b>7</b><p>cartões frente e verso em cada coleção, ou seja, 14 assuntos por caixa.</p></div>
+        <div><b>★★★</b><p>níveis de 1 a 3 estrelas, do básico ao avançado, e um cartão de instruções em toda caixa.</p></div>
+        <div><b>Fonte</b><p>Ministério da Saúde e sociedades médicas brasileiras, com a referência em cada cartão.</p></div>
+      </div>
+    </div>
+    <div class="cardart">
+      <svg viewBox="0 0 300 440" width="100%" style="max-width:340px" role="img" aria-label="Ilustração de um cartão MedCard com o conteúdo desfocado">
+        <defs><filter id="bl"><feGaussianBlur stdDeviation="2.4"/></filter><clipPath id="cp"><rect x="30" y="30" width="240" height="370" rx="16"/></clipPath></defs>
+        <rect x="44" y="46" width="240" height="370" rx="16" fill="#4B5530" opacity=".12"/>
+        <g clip-path="url(#cp)">
+          <rect x="30" y="30" width="240" height="370" fill="#FAF6EC"/>
+          <rect x="30" y="30" width="240" height="64" fill="#E9B49C"/>
+          <rect x="30" y="94" width="240" height="86" fill="#F3E0D2"/>
+        </g>
+        <rect x="128" y="44" width="44" height="12" rx="6" fill="#F9D0CE" stroke="#4B5530" stroke-opacity=".3"/>
+        <text x="48" y="80" font-family="Jost" font-weight="600" font-size="13" fill="#4B5530" letter-spacing="1">C01 · ANAMNESE</text>
+        <text x="216" y="80" font-size="13" fill="#4B5530">★<tspan opacity=".35">★★</tspan></text>
+        <rect x="48" y="106" width="80" height="18" rx="9" fill="#4B5530"/>
+        <text x="58" y="119" font-family="Jost" font-weight="600" font-size="10" fill="#F3EBD8" letter-spacing=".8">ESTUDANTE</text>
+        <text x="48" y="150" font-family="Jost" font-weight="600" font-size="22" fill="#4B5530">Identificação</text>
+        <text x="48" y="170" font-family="Fraunces" font-style="italic" font-size="13" fill="#4B5530">quem é o paciente</text>
+        <g fill="none" stroke="#4B5530" stroke-width="3" stroke-linecap="round"><rect x="208" y="108" width="40" height="52" rx="6"/><path d="M218 126h20M218 136h20M218 146h12"/></g>
+        <line x1="30" y1="180" x2="270" y2="180" stroke="#E9B49C" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="54" cy="202" r="6" fill="#E9B49C"/>
+        <text x="66" y="207" font-family="Jost" font-weight="600" font-size="13" fill="#4B5530">Conceito-chave</text>
+        <g filter="url(#bl)" fill="#aab58c" opacity=".75"><rect x="48" y="222" width="200" height="8" rx="4"/><rect x="48" y="238" width="160" height="8" rx="4"/><rect x="48" y="254" width="186" height="8" rx="4"/><rect x="48" y="270" width="130" height="8" rx="4"/><rect x="48" y="286" width="176" height="8" rx="4"/></g>
+        <rect x="46" y="308" width="208" height="44" rx="10" fill="#F9D0CE"/>
+        <text x="58" y="326" font-family="Jost" font-weight="600" font-size="12" fill="#4B5530">Atenção</text>
+        <rect x="58" y="334" width="150" height="7" rx="3.5" fill="#c99" opacity=".6" filter="url(#bl)"/>
+        <text x="48" y="372" font-size="9" fill="#93A174">Fonte: Ministério da Saúde · revisado em mm/aaaa</text>
+        <line x1="48" y1="380" x2="252" y2="380" stroke="#d9cfb5"/>
+        <text x="48" y="394" font-family="Jost" font-weight="600" font-size="12" fill="#93A174">MedCard</text>
+        <text x="252" y="394" text-anchor="end" font-size="11" fill="#4B5530">1/7 · frente</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band shop" id="loja">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Comece pelo Kit Básico</h2><p class="lead" style="margin-top:12px">Pré-venda: você garante agora e a gente produz o seu pedido.</p></div>
+    </div>
+
+    <div class="kit">
+      <img src="img/caixas.webp" alt="Caixa do Kit Básico MedCard em verde sálvia ao lado da caixa da coleção 01 Anamnese e de um cartão">
+      <div class="in">
+        <span class="tag">Porta de entrada da marca</span>
+        <h3 style="font-size:30px">Kit Básico · 01, 02 e 03</h3>
+        <ul><li>Anamnese, Exame físico e Sinais vitais</li><li>21 cartões, 42 assuntos</li><li>Mosquetão e cartão de instruções</li></ul>
+        <p class="price" id="kitPrice"></p>
+        <button class="btn-o" data-add="kit">Colocar na sacola</button>
+      </div>
+    </div>
+
+    <div class="head" style="margin-top:56px"><h3 style="font-size:26px">Coleções avulsas</h3><p class="note" style="margin:0">Uma cor por coleção, do básico ao complexo.</p></div>
+    <div class="grid" id="cols"></div>
+
+    <h3 style="font-size:26px;margin-top:56px">Para completar o jaleco</h3>
+    <div class="acc" id="acc"></div>
+    <p class="note">Preço do Kit Básico e do cordão ainda a definir. Coleções 04 a 12 abrem em breve.</p>
+  </div>
+</section>
+
+<section class="band ship" id="entrega">
+  <div class="wrap shipg">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-label="Caixa de envio de papelão pardo lacrada com adesivo redondo verde sálvia e rosa da MedCard" style="width:100%;height:auto;border-radius:28px;display:block">
+<defs>
+<radialGradient id="bg" cx="38%" cy="22%" r="95%"><stop offset="0" stop-color="#FBE3E1"/><stop offset="1" stop-color="#E9B4B2"/></radialGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B07E"/><stop offset="1" stop-color="#C79B68"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08F5B"/><stop offset="1" stop-color="#A97A49"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C6E40"/><stop offset="1" stop-color="#875D34"/></linearGradient>
+<filter id="soft" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<path id="arc" d="M -78 0 A 78 78 0 1 1 78 0 A 78 78 0 1 1 -78 0"/>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/>
+<!-- floor shadow -->
+<ellipse cx="800" cy="905" rx="560" ry="70" fill="#9b5f5c" opacity=".28" filter="url(#soft)"/>
+<g>
+ <!-- box: top face -->
+ <polygon id="t" points="330,520 860,410 1290,520 760,650" fill="url(#top)"/>
+ <!-- front face -->
+ <polygon points="330,520 760,650 760,900 330,760" fill="url(#front)"/>
+ <!-- side face -->
+ <polygon points="760,650 1290,520 1290,760 760,900" fill="url(#side)"/>
+ <!-- grain -->
+ <polygon points="330,520 860,410 1290,520 1290,760 760,900 330,760" fill="#fff" filter="url(#grain)"/>
+ <!-- lid seam on top -->
+ <polyline points="545,465 1075,575" fill="none" stroke="#9E7447" stroke-width="3" opacity=".7"/>
+ <!-- tape along seam over front -->
+ <polygon points="530,468 560,462 1090,572 1060,580" fill="#B8895A" opacity=".55"/>
+ <!-- edge highlights -->
+ <polyline points="330,520 760,650 1290,520" fill="none" stroke="#E8C79C" stroke-width="3"/>
+ <line x1="760" y1="650" x2="760" y2="900" stroke="#7d5530" stroke-width="2" opacity=".6"/>
+ <!-- printed mono stamp on side -->
+ <g transform="matrix(0.94,-0.23,0,1,930,700)" fill="#5a4024" opacity=".55">
+  <rect x="0" y="0" width="40" height="52" rx="9"/><circle cx="20" cy="14" r="5" fill="#9C6E40"/>
+  <text x="20" y="44" text-anchor="middle" font-family="Jost,Arial" font-weight="600" font-size="22" fill="#9C6E40">M</text>
+  <text x="54" y="38" font-family="Jost,Arial" font-weight="600" font-size="36">MedCard</text>
+  <text x="0" y="86" font-family="Jost,Arial" font-weight="500" font-size="17" letter-spacing="1">FRÁGIL · CARTÕES DE ESTUDO</text>
+ </g>
+ <!-- printed slogan on front -->
+ <g transform="matrix(0.94,0.28,0,1,380,700)"><text font-family="Fraunces,Georgia,serif" font-style="italic" font-size="30" fill="#5a4024" opacity=".6">Menos páginas, mais memória.</text></g>
+</g>
+<!-- seal sticker on top, over the seam (skewed to top plane) -->
+<g transform="matrix(1.04,0.28,-1.08,0.23,812,530)">
+ <circle r="112" fill="#7d5530" opacity=".25" transform="translate(6,10)"/>
+ <circle r="112" fill="#CBD5AE"/>
+ <circle r="100" fill="none" stroke="#F9D0CE" stroke-width="3"/>
+ <circle r="58" fill="#F9D0CE"/>
+ <rect x="-26" y="-34" width="52" height="66" rx="12" fill="#CBD5AE"/>
+ <circle cx="0" cy="-19" r="7" fill="#F9D0CE"/>
+ <text x="0" y="22" text-anchor="middle" font-family="Jost,Arial" font-weight="600" font-size="32" fill="#F9D0CE">M</text>
+ <text font-family="Jost,Arial" font-weight="600" font-size="20" fill="#4B5530"><textPath href="#arc" textLength="478" lengthAdjust="spacing">MENOS PÁGINAS · MAIS MEMÓRIA ·</textPath></text>
+ <ellipse cx="-50" cy="-62" rx="40" ry="12" fill="#fff" opacity=".22" transform="rotate(-30 -50 -62)"/>
+</g>
+<!-- small loose sticker sheet, front-left on floor -->
+<g transform="translate(1150,860) rotate(-12)">
+ <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#9b5f5c" opacity=".22" transform="translate(6,8)"/>
+ <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#FAF6EC"/>
+ <circle cx="-48" cy="0" r="26" fill="#CBD5AE"/><circle cx="-48" cy="0" r="14" fill="#F9D0CE"/>
+ <circle cx="8" cy="0" r="26" fill="#F297A0"/><rect x="-1" y="-12" width="18" height="24" rx="5" fill="#F9D0CE"/>
+ <circle cx="62" cy="0" r="22" fill="#F9D0CE"/><circle cx="62" cy="0" r="10" fill="#CBD5AE"/>
+</g>
+</svg>
+
+    <div>
+      <h2>Do pedido ao seu jaleco</h2>
+      <ol class="steps">
+        <li><span>1</span><div><b>Você garante na pré-venda</b><p>Escolhe na loja e paga por Pix ou cartão.</p></div></li>
+        <li><span>2</span><div><b>A gente produz o seu kit</b><p>Impressão sob demanda, cartão a cartão.</p></div></li>
+        <li><span>3</span><div><b>Enviamos para todo o Brasil</b><p>Numa caixa de papelão lacrada com o adesivo da MedCard. O frete é calculado pelo seu CEP e pago por você.</p></div></li>
+      </ol>
+      <div class="calc"><h3>Calcule o frete</h3><form id="fSec"><input id="cepSec" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9" aria-label="CEP"><button class="btn-o" type="submit">Calcular</button></form><div id="outSec" class="opts"></div><p class="msg">Enviamos de Salvador, BA. Valores estimados por região, para uma caixa. O valor final aparece na sacola.</p></div>
+      <p style="margin-top:20px"><b>Pix</b> ou <b>cartão em até 4x</b> pela InfinitePay. No cartão, a taxa da parcela é somada ao total.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas">
+  <div class="wrap faq">
+    <h2 style="margin-bottom:24px">Dúvidas frequentes</h2>
+    <details><summary>Cabe no porta-crachá comum?</summary><p>Não. O cartão tem 60×90 mm, maior que o crachá padrão, e foi feito para ficar preso no mosquetão do cordão, junto com o seu crachá.</p></details>
+    <details><summary>Quem revisa o conteúdo?</summary><p>Todo conteúdo segue o Ministério da Saúde e diretrizes de sociedades médicas brasileiras atuais, com a fonte impressa em cada cartão.</p></details>
+    <details><summary>Serve para quem já se formou?</summary><p>Serve. As coleções foram pensadas para estudantes, do ciclo básico ao internato, e são úteis para recém-formados e plantonistas também.</p></details>
+    <details><summary>Quanto tempo demora para chegar?</summary><p>Como é pré-venda, o prazo é o da produção mais o do frete até o seu CEP. Você recebe o prazo certinho junto com a confirmação do pedido.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>No Pix, você paga o valor do pedido. No cartão, dá para parcelar em até 4x pela InfinitePay, com a taxa repassada no total.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#topo" style="margin-bottom:14px"><img src="img/simbolo-inv.png" alt="">MedCard</a>
+      <p class="it" style="font-size:20px">Menos páginas, mais memória.</p>
+    </div>
+    <div><h3>Fale com a gente</h3><p><a href="https://instagram.com/usemedcard">Instagram @usemedcard</a></p></div>
+    <div><h3>Loja</h3><p><a href="#loja">Kit Básico</a><br><a href="#entrega">Entrega e pagamento</a><br><a href="#duvidas">Dúvidas</a></p></div>
+    <p class="small">MedCard · flashcards de bolso para estudantes de Medicina · marca irmã da NurseCard</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola" aria-hidden="true">
+  <div class="dh"><h3 id="dTitle">Sua sacola</h3><button class="x" id="closeBag" aria-label="Fechar sacola">×</button></div>
+  <div class="db" id="db"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Preços de exemplo: trocar aqui quando a Amanda definir
+const PAY_HANDLE='nursecard'; // InfiniteTag da InfinitePay ($nursecard)
+const payUrl=v=>'https://pay.infinitepay.io/'+PAY_HANDLE+'/'+v.toFixed(2).replace('.',',');
+const products={
+  kit:{name:'Kit Básico · 01, 02 e 03',price:219.9,color:'#CBD5AE'},
+  cordao:{name:'Cordão sublimado + mosquetão',price:29.9,color:'#F297A0'}
+};
+const cols=[
+ ['01','Anamnese','#E9B49C','Identificação, queixa e história, do jeito que se conduz a conversa.',1],
+ ['02','Exame físico','#D8C47E','Inspeção, palpação, percussão e ausculta organizadas por sistema.',1],
+ ['03','Sinais vitais','#9FBDD0','Valores de referência e o que observar em cada medida.',1],
+ ['04','Semiologia cardiovascular','#D98E86'],['05','Semiologia respiratória','#A8D0C4'],['06','Semiologia neurológica','#B8A6D1'],
+ ['07','Exames laboratoriais','#E2C8A2'],['08','ECG','#E8A473'],['09','Farmacologia','#7FB1AC'],
+ ['10','Emergência','#D8776E'],['11','Terapia intensiva','#6E9CB0'],['12','Ginecologia e obstetrícia','#CFA4BB']
+];
+cols.forEach(([n,t,c,,on])=>{if(on)products['c'+n]={name:'Coleção '+n+' · '+t,price:79.9,color:c}});
+document.getElementById('kitPrice').innerHTML=brl(products.kit.price)+'<small>no Pix · ou até 4x no cartão</small>';
+document.getElementById('cols').innerHTML=cols.map(([n,t,c,d,on])=>`<article class="col"><div class="top" style="background:${c}"><i></i>${n}<span>${on?'★':''}</span></div><div class="bd"><h3>${t}</h3><p>${d||'7 cartões · 14 assuntos'}</p><div class="row">${on?`<b>${brl(products['c'+n].price)}</b><button class="btn-o" data-add="c${n}">Adicionar</button>`:`<b style="font-size:15px;font-weight:500">Em breve</b><button class="soon" disabled>Avise-me no Insta</button>`}</div></div></article>`).join('');
+const ico={
+ cordao:'<svg viewBox="0 0 64 64"><path d="M14 4v26c0 10 8 16 18 16s18-6 18-16V4" fill="none" stroke="#CBD5AE" stroke-width="7"/><rect x="26" y="42" width="12" height="18" rx="5" fill="none" stroke="#93A174" stroke-width="3"/></svg>',
+ capa:'<svg viewBox="0 0 64 64"><rect x="16" y="4" width="32" height="56" rx="8" fill="#F9D0CE" stroke="#4B5530" stroke-width="3"/><rect x="21" y="30" width="22" height="24" rx="3" fill="#FAF6EC" stroke="#E9B49C" stroke-width="2"/></svg>',
+ caixa:'<svg viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="34" rx="5" fill="#CBD5AE"/><rect x="6" y="14" width="52" height="10" rx="4" fill="#93A174"/><rect x="24" y="32" width="16" height="7" rx="3.5" fill="#F9D0CE"/></svg>'
+};
+const acc=[
+ ['cordao','Cordão + mosquetão','Cordão sublimado de 2×90 cm, com mosquetão para pendurar seus cartões.',1],
+ ['capa','Capa com bolso','Capa de celular transparente com bolso para levar um cartão.'],
+ ['caixa','Caixa de revisão','Flashcards horizontais por especialidade, para revisar em casa.']
+];
+document.getElementById('acc').innerHTML=acc.map(([k,t,d,on])=>`<article>${ico[k]}<h3>${t}</h3><p style="color:var(--sub)">${d}</p><div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px">${on?`<b style="font:600 20px Jost">${brl(products[k].price)}</b><button class="btn-o" data-add="${k}" style="min-height:44px;font-size:15px">Adicionar</button>`:'<b style="font:500 15px Jost">Em breve</b>'}</div></article>`).join('');
+
+let cart={},step='cart',form={nome:'',zap:'',end:'',pay:'pix'},ship={cep:'',uf:'',opt:'pac'};
+// Frete: envio de Salvador (CEP 41192-005). Estimativa por região, trocar pelos valores reais
+const CEPUF=[[1000,19999,'SP'],[20000,28999,'RJ'],[29000,29999,'ES'],[30000,39999,'MG'],[40000,48999,'BA'],[49000,49999,'SE'],[50000,56999,'PE'],[57000,57999,'AL'],[58000,58999,'PB'],[59000,59999,'RN'],[60000,63999,'CE'],[64000,64999,'PI'],[65000,65999,'MA'],[66000,68899,'PA'],[68900,68999,'AP'],[69000,69299,'AM'],[69300,69399,'RR'],[69400,69899,'AM'],[69900,69999,'AC'],[70000,72799,'DF'],[72800,72999,'GO'],[73000,73699,'DF'],[73700,76799,'GO'],[76800,76999,'RO'],[77000,77999,'TO'],[78000,78899,'MT'],[79000,79999,'MS'],[80000,87999,'PR'],[88000,89999,'SC'],[90000,99999,'RS']];
+const REG={BA:'BA',NE:'SE PE AL PB RN CE PI MA',SE:'SP RJ ES MG',CO:'DF GO MT MS',S:'PR SC RS',N:'PA AP AM RR AC RO TO'};
+const FRETE={BA:{pac:18.9,sedex:24.9},NE:{pac:24.9,sedex:36.9},SE:{pac:29.9,sedex:49.9},CO:{pac:31.9,sedex:54.9},S:{pac:35.9,sedex:62.9},N:{pac:39.9,sedex:69.9}};
+const PRAZO={pac:'6 a 10 dias úteis',sedex:'2 a 5 dias úteis'};
+const ufOf=c=>{const n=+String(c).replace(/\D/g,'').slice(0,5);if(String(c).replace(/\D/g,'').length!==8)return'';const r=CEPUF.find(([a,b])=>n>=a&&n<=b);return r?r[2]:''};
+const regOf=uf=>Object.keys(REG).find(k=>REG[k].split(' ').includes(uf));
+const quote=uf=>FRETE[regOf(uf)];
+const freight=()=>ship.uf?quote(ship.uf)[ship.opt]:0;
+const fmtCep=v=>{const d=v.replace(/\D/g,'').slice(0,8);return d.length>5?d.slice(0,5)+'-'+d.slice(5):d};
+const optsHtml=(uf,name,sel)=>{const q=quote(uf);return `<p class="msg">Entrega para ${uf}</p>`+['pac','sedex'].map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o}" ${sel===o?'checked':''}><span><b>${o==='pac'?'PAC':'SEDEX'}</b><br><span class="msg">${PRAZO[o]}</span></span><b>${brl(q[o])}</b></label>`).join('')};
+try{const s=JSON.parse(localStorage.getItem('mc-cart')||'{}');for(const k in s)if(products[k])cart[k]=s[k]}catch(e){}
+const save=()=>{try{localStorage.setItem('mc-cart',JSON.stringify(cart))}catch(e){}};
+const $=i=>document.getElementById(i);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((a,[k,q])=>a+products[k].price*q,0);
+const grand=()=>total()+freight();
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+const open=v=>{document.body.classList.toggle('open',v);$('drawer').setAttribute('aria-hidden',!v);if(v)$('closeBag').focus()};
+const summary=()=>Object.entries(cart).map(([k,q])=>`${q}x ${products[k].name} · ${brl(products[k].price*q)}`).join('\n');
+
+function render(){
+  $('bagN').textContent=count();
+  const db=$('db'),df=$('df');
+  if(step==='done'){
+    $('dTitle').textContent='Pedido reservado';
+    const txt=`Pedido MedCard\n${summary()}\nSubtotal: ${brl(total())}\nFrete ${ship.opt.toUpperCase()} (${ship.uf}): ${brl(freight())}\nTotal: ${brl(grand())}\nPagamento: ${form.pay==='pix'?'Pix':'Cartão em até 4x'}\nNome: ${form.nome}\nWhatsApp: ${form.zap}\nCEP: ${ship.cep}\nEndereço: ${form.end}`;
+    db.innerHTML=`<div class="done"><h3>Obrigada, ${esc(form.nome.split(' ')[0])}!</h3><p>Seu pedido está reservado. Falta só pagar para confirmar a sua vaga na pré-venda.</p><pre id="ordTxt"></pre></div>`;
+    $('ordTxt').textContent=txt;
+    df.innerHTML=`<a class="btn btn-c" href="${payUrl(grand())}">Pagar ${brl(grand())} na InfinitePay</a><p style="font-size:14px;color:var(--sub)">Pix ou cartão em até 4x, na página segura da InfinitePay. Já inclui o frete. Depois, mande o resumo no Instagram @usemedcard.</p>`+`<button class="btn-l" id="copyOrd">Copiar resumo do pedido</button><button class="btn-o" id="newOrd">Fazer outro pedido</button>`;
+    return;
+  }
+  if(!count()){
+    step='cart';$('dTitle').textContent='Sua sacola';
+    db.innerHTML=`<div class="empty"><img src="img/simbolo.png" alt=""><p>Sua sacola está vazia.</p></div>`;
+    df.innerHTML=`<a class="btn btn-c" href="#loja" id="goShop">Ver a loja</a>`;
+    return;
+  }
+  const items=Object.entries(cart).map(([k,q])=>`<div class="item"><i style="background:${products[k].color}"></i><div><b>${products[k].name}</b><small>${brl(products[k].price)} cada</small></div><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Tirar um">−</button><span>${q}</span><button data-q="${k}" data-d="1" aria-label="Pôr mais um">+</button></div></div>`).join('');
+  const tot=`<div class="tot"><div><span>Subtotal</span><b>${brl(total())}</b></div><div><span>Frete</span><span>${ship.uf?brl(freight()):'calcule pelo CEP'}</span></div><div class="big"><span>Total no Pix</span><span>${brl(grand())}</span></div><div><span>Cartão</span><span>até 4x + taxa InfinitePay</span></div></div>`;
+  if(step==='cart'){
+    $('dTitle').textContent='Sua sacola';
+    db.innerHTML=items+`<div class="calc" style="margin:0;background:#fff"><b style="font-family:Jost">Frete</b><form id="fCart"><input id="cepCart" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9" aria-label="CEP" value="${esc(ship.cep)}"><button class="btn-o" type="submit">Calcular</button></form><div class="opts" id="outCart">${ship.uf?optsHtml(ship.uf,'shipC',ship.opt):''}</div></div>`+tot;
+    df.innerHTML=`<button class="btn-c" id="toForm" ${ship.uf?'':'disabled'}>Continuar</button>`;
+  }else{
+    $('dTitle').textContent='Seus dados';
+    db.innerHTML=`<form id="ord" novalidate style="display:grid;gap:12px">
+      <label for="nome">Nome completo<input id="nome" autocomplete="name" required></label>
+      <label for="zap">WhatsApp<input id="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+      <p class="msg">Entrega no CEP ${esc(ship.cep)} (${ship.uf}) por ${ship.opt==='pac'?'PAC':'SEDEX'}. <a href="#" id="back2">Alterar</a></p>
+      <label for="end">Endereço com número<input id="end" autocomplete="street-address" required></label>
+      <div class="pay" role="radiogroup" aria-label="Forma de pagamento">
+        <label><input type="radio" name="pay" id="payPix" value="pix" ${form.pay==='pix'?'checked':''}> <b>Pix</b><br>${brl(grand())}</label>
+        <label><input type="radio" name="pay" id="payCard" value="card" ${form.pay==='card'?'checked':''}> <b>Cartão</b><br>até 4x + taxa</label>
+      </div>
+      <p id="err" style="color:#b0404c;font-size:14px" role="alert"></p>
+    </form>`+tot;
+    ['nome','zap','end'].forEach(i=>$(i).value=form[i]||'');
+    df.innerHTML=`<button class="btn-c" id="finish">Reservar meu pedido</button><button class="btn-l" id="back">Voltar para a sacola</button>`;
+  }
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;save();if(step==='done')step='cart';render();toast('Adicionado à sacola');return}
+  if(t.dataset.q){const k=t.dataset.q;cart[k]+=+t.dataset.d;if(cart[k]<=0)delete cart[k];save();render();return}
+  switch(t.id){
+    case 'openBag':render();open(true);break;
+    case 'closeBag':open(false);break;
+    case 'goShop':open(false);break;
+    case 'toForm':step='form';render();break;
+    case 'back':case 'back2':e.preventDefault();step='cart';render();break;
+    case 'finish':{
+      ['nome','zap','end'].forEach(i=>form[i]=$(i).value.trim());
+      form.pay=$('payCard').checked?'card':'pix';
+      const miss=['nome','zap','end'].filter(i=>!form[i]);
+      if(miss.length){$('err').textContent='Preencha nome, WhatsApp e endereço.';$(miss[0]).focus();return}
+      step='done';render();break}
+    case 'copyOrd':navigator.clipboard.writeText($('ordTxt').textContent).then(()=>toast('Resumo copiado'),()=>toast('Não deu para copiar'));break;
+    case 'newOrd':cart={};save();step='cart';form={nome:'',zap:'',end:'',pay:'pix'};render();break;
+  }
+});
+$('scrim').addEventListener('click',()=>open(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='fSec'){const v=$('cepSec').value,uf=ufOf(v),o=$('outSec');if(!uf){o.innerHTML='<p class="msg">Digite um CEP válido, com 8 números.</p>';return}ship.cep=fmtCep(v);ship.uf=uf;o.innerHTML=optsHtml(uf,'shipS',ship.opt)}
+  if(e.target.id==='fCart'){const v=$('cepCart').value,uf=ufOf(v);if(!uf){$('outCart').innerHTML='<p class="msg">Digite um CEP válido, com 8 números.</p>';return}ship.cep=fmtCep(v);ship.uf=uf;render();$('cepCart').focus()}
+});
+document.addEventListener('change',e=>{if(e.target.name==='shipC'||e.target.name==='shipS'){ship.opt=e.target.value;if(e.target.name==='shipC')render()}});
+document.addEventListener('input',e=>{if(e.target.id==='cepSec'||e.target.id==='cepCart')e.target.value=fmtCep(e.target.value);if(e.target.closest('#ord')&&e.target.id in form)form[e.target.id]=e.target.value});
+render();
+}
+</script>
+</body>
+</html>

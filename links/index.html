@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedCard links</title>
+<meta name="claude:search" content="Página de links da bio do Instagram da MedCard, marca de flashcards de bolso para estudantes de Medicina. A pessoa toca nos botões para ir à loja, garantir o Kit Básico na pré-venda, falar pelo Instagram ou ler as dúvidas. Visual de papelaria retrô em verde sálvia, rosa claro e coral, no estilo Linktree.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--salvia:#CBD5AE;--rosa:#F9D0CE;--coral:#F297A0;--creme:#F3EBD8;--papel:#FAF6EC;--oliva:#4B5530}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--salvia);height:100%}
+body{margin:0;min-height:100%;color:var(--oliva);font:16px/1.5 "DM Sans",system-ui,sans-serif;background:var(--salvia);display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+.top{width:100%;background:repeating-linear-gradient(90deg,var(--salvia) 0 22px,var(--creme) 22px 44px);height:18px}
+main{width:min(480px,100%);padding:32px 18px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.av{width:116px;height:116px;border-radius:50%;border:5px solid var(--papel);box-shadow:0 8px 22px rgba(75,85,48,.22)}
+h1{font:600 30px/1.05 Jost,sans-serif;margin:6px 0 0}
+.slogan{font:500 21px/1.2 Fraunces,Georgia,serif;font-style:italic;margin:0}
+.bio{margin:0;max-width:34ch}
+nav{display:grid;gap:12px;width:100%;margin-top:10px}
+nav a{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:64px;padding:8px 12px;border-radius:999px;background:var(--papel);text-decoration:none;color:var(--oliva);font:600 17px/1.2 Jost,sans-serif;box-shadow:0 3px 0 rgba(75,85,48,.18);transition:transform .15s}
+nav a:hover{transform:translateY(-2px)}
+nav a:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+nav a small{display:block;font:400 14px "DM Sans",sans-serif;opacity:.8}
+nav a.main{background:var(--coral)}
+nav a.rosa{background:var(--rosa)}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--salvia);display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.main .ic{background:var(--papel)}
+footer{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px}
+footer img{width:84px}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+</style>
+</head>
+<body>
+<div class="top" aria-hidden="true"></div>
+<main>
+  <img class="av" src="img/avatar.webp" alt="Símbolo da MedCard">
+  <h1>MedCard</h1>
+  <p class="slogan">Menos páginas, mais memória.</p>
+  <p class="bio">Flashcards de bolso para estudantes de Medicina, no formato de cartão de crachá. Pré-venda com envio para todo o Brasil.</p>
+  <nav id="links"></nav>
+  <footer>
+    <img src="img/selo.webp" alt="Selo MedCard">
+    <span>@usemedcard</span>
+  </footer>
+</main>
+<script>
+{
+// Troque SITE pelo domínio quando o site tiver um
+const SITE='https://nursecard.github.io/medcard/';
+const I={
+ bag:'<path d="M5 8h14l-1 12H6L5 8Z M9 8V6a3 3 0 0 1 6 0v2"/>',
+ box:'<path d="M3 8l9-4 9 4v8l-9 4-9-4V8Z M3 8l9 4 9-4 M12 12v8"/>',
+ card:'<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 6h4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4V5Z"/>',
+ q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01"/>',
+ truck:'<path d="M3 6h11v10H3z M14 10h4l3 3v3h-7 M7 19a2 2 0 1 0 0-.01 M17 19a2 2 0 1 0 0-.01"/>'
+};
+const links=[
+ ['main','bag','Garantir meu Kit Básico','Pré-venda · R$ 219,90',SITE+'#loja'],
+ ['','card','Ver todas as coleções','7 cartões por caixa · R$ 79,90',SITE+'#loja'],
+ ['','box','Como é o cartão','60×90 mm, no mosquetão do crachá',SITE+'#como'],
+ ['','truck','Entrega e pagamento','Pix ou cartão em até 4x',SITE+'#entrega'],
+ ['rosa','chat','Falar com a gente','Direct do Instagram','https://ig.me/m/usemedcard'],
+ ['','q','Dúvidas frequentes','',SITE+'#duvidas']
+];
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#4B5530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+document.getElementById('links').innerHTML=links.map(([c,i,t,s,h])=>`<a class="${c}" href="${h}"><span class="ic">${svg(I[i])}</span><span>${t}${s?`<small>${s}</small>`:''}</span><span></span></a>`).join('');
+}
+</script>
+</body>
+</html>
