@@ -40,21 +40,21 @@
 <!-- seal sticker on top, over the seam (skewed to top plane) -->
 <g transform="matrix(1.04,0.28,-1.08,0.23,812,530)">
  <circle r="112" fill="#7d5530" opacity=".25" transform="translate(6,10)"/>
- <circle r="112" fill="#CBD5AE"/>
- <circle r="100" fill="none" stroke="#F9D0CE" stroke-width="3"/>
- <circle r="58" fill="#F9D0CE"/>
- <rect x="-26" y="-34" width="52" height="66" rx="12" fill="#CBD5AE"/>
- <circle cx="0" cy="-19" r="7" fill="#F9D0CE"/>
- <text x="0" y="22" text-anchor="middle" font-family="Jost,Arial" font-weight="600" font-size="32" fill="#F9D0CE">M</text>
- <text font-family="Jost,Arial" font-weight="600" font-size="20" fill="#4B5530"><textPath href="#arc" textLength="478" lengthAdjust="spacing">MENOS PÁGINAS · MAIS MEMÓRIA ·</textPath></text>
+ <circle r="112" fill="#A0DED3"/>
+ <circle r="100" fill="none" stroke="#F8D3E0" stroke-width="3"/>
+ <circle r="58" fill="#F8D3E0"/>
+ <rect x="-26" y="-34" width="52" height="66" rx="12" fill="#A0DED3"/>
+ <circle cx="0" cy="-19" r="7" fill="#F8D3E0"/>
+ <text x="0" y="22" text-anchor="middle" font-family="Jost,Arial" font-weight="600" font-size="32" fill="#F8D3E0">M</text>
+ <text font-family="Jost,Arial" font-weight="600" font-size="20" fill="#1F4A47"><textPath href="#arc" textLength="478" lengthAdjust="spacing">MENOS PÁGINAS · MAIS MEMÓRIA ·</textPath></text>
  <ellipse cx="-50" cy="-62" rx="40" ry="12" fill="#fff" opacity=".22" transform="rotate(-30 -50 -62)"/>
 </g>
 <!-- small loose sticker sheet, front-left on floor -->
 <g transform="translate(1150,860) rotate(-12)">
  <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#9b5f5c" opacity=".22" transform="translate(6,8)"/>
- <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#FAF6EC"/>
- <circle cx="-48" cy="0" r="26" fill="#CBD5AE"/><circle cx="-48" cy="0" r="14" fill="#F9D0CE"/>
- <circle cx="8" cy="0" r="26" fill="#F297A0"/><rect x="-1" y="-12" width="18" height="24" rx="5" fill="#F9D0CE"/>
- <circle cx="62" cy="0" r="22" fill="#F9D0CE"/><circle cx="62" cy="0" r="10" fill="#CBD5AE"/>
+ <rect x="-90" y="-38" width="180" height="76" rx="14" fill="#FFFDF8"/>
+ <circle cx="-48" cy="0" r="26" fill="#A0DED3"/><circle cx="-48" cy="0" r="14" fill="#F8D3E0"/>
+ <circle cx="8" cy="0" r="26" fill="#E8749F"/><rect x="-1" y="-12" width="18" height="24" rx="5" fill="#F8D3E0"/>
+ <circle cx="62" cy="0" r="22" fill="#F8D3E0"/><circle cx="62" cy="0" r="10" fill="#A0DED3"/>
 </g>
 </svg>

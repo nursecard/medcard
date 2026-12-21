@@ -7,18 +7,18 @@
 <meta name="claude:search" content="Página de links da bio do Instagram da MedCard, marca de flashcards de bolso para estudantes de Medicina. A pessoa toca nos botões para ir à loja, garantir o Kit Básico na pré-venda, falar pelo Instagram ou ler as dúvidas. Visual de papelaria retrô em verde sálvia, rosa claro e coral, no estilo Linktree.">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--salvia:#CBD5AE;--rosa:#F9D0CE;--coral:#F297A0;--creme:#F3EBD8;--papel:#FAF6EC;--oliva:#4B5530}
+:root{color-scheme:light;--salvia:#A0DED3;--rosa:#F8D3E0;--coral:#E8749F;--creme:#F8F4EC;--papel:#FFFDF8;--oliva:#1F4A47}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--salvia);height:100%}
 body{margin:0;min-height:100%;color:var(--oliva);font:16px/1.5 "DM Sans",system-ui,sans-serif;background:var(--salvia);display:flex;flex-direction:column;align-items:center;overflow-x:clip}
 .top{width:100%;background:repeating-linear-gradient(90deg,var(--salvia) 0 22px,var(--creme) 22px 44px);height:18px}
 main{width:min(480px,100%);padding:32px 18px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.av{width:116px;height:116px;border-radius:50%;border:5px solid var(--papel);box-shadow:0 8px 22px rgba(75,85,48,.22)}
+.av{width:116px;height:116px;border-radius:50%;border:5px solid var(--papel);box-shadow:0 8px 22px rgba(31,74,71,.22)}
 h1{font:600 30px/1.05 Jost,sans-serif;margin:6px 0 0}
 .slogan{font:500 21px/1.2 Fraunces,Georgia,serif;font-style:italic;margin:0}
 .bio{margin:0;max-width:34ch}
 nav{display:grid;gap:12px;width:100%;margin-top:10px}
-nav a{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:64px;padding:8px 12px;border-radius:999px;background:var(--papel);text-decoration:none;color:var(--oliva);font:600 17px/1.2 Jost,sans-serif;box-shadow:0 3px 0 rgba(75,85,48,.18);transition:transform .15s}
+nav a{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:64px;padding:8px 12px;border-radius:999px;background:var(--papel);text-decoration:none;color:var(--oliva);font:600 17px/1.2 Jost,sans-serif;box-shadow:0 3px 0 rgba(31,74,71,.18);transition:transform .15s}
 nav a:hover{transform:translateY(-2px)}
 nav a:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
 nav a small{display:block;font:400 14px "DM Sans",sans-serif;opacity:.8}
@@ -65,7 +65,7 @@ const links=[
  ['rosa','chat','Falar com a gente','Direct do Instagram','https://ig.me/m/usemedcard'],
  ['','q','Dúvidas frequentes','',SITE+'#duvidas']
 ];
-const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#4B5530" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#1F4A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 document.getElementById('links').innerHTML=links.map(([c,i,t,s,h])=>`<a class="${c}" href="${h}"><span class="ic">${svg(I[i])}</span><span>${t}${s?`<small>${s}</small>`:''}</span><span></span></a>`).join('');
 }
 </script>
