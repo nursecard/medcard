@@ -381,14 +381,15 @@ input,select{font:16px "DM Sans",sans-serif;color:var(--oliva);background:#fff;b
 
 <script>
 {
-const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+// Preço NaN = ainda não definido, aparece como "Valor X"
+const brl=n=>isNaN(n)?'Valor X':n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Preços de exemplo: trocar aqui quando a Amanda definir
 const PAY_HANDLE='nursecard'; // InfiniteTag da InfinitePay ($nursecard)
 const payUrl=v=>'https://pay.infinitepay.io/'+PAY_HANDLE+'/'+v.toFixed(2).replace('.',',');
 const products={
-  kit:{name:'Kit Básico · 01, 02 e 03',price:219.9,color:'#A0DED3'},
-  cordao:{name:'Cordão sublimado + mosquetão',price:29.9,color:'#E8749F'}
+  kit:{name:'Kit Básico · 01, 02 e 03',price:NaN,color:'#A0DED3'},
+  cordao:{name:'Cordão sublimado + mosquetão',price:NaN,color:'#E8749F'}
 };
 const cols=[
  ['01','Anamnese','#E9B49C','Identificação, queixa e história, do jeito que se conduz a conversa.',1],
@@ -398,7 +399,7 @@ const cols=[
  ['07','Exames laboratoriais','#E2C8A2'],['08','ECG','#E8A473'],['09','Farmacologia','#7FB1AC'],
  ['10','Emergência','#D8776E'],['11','Terapia intensiva','#6E9CB0'],['12','Ginecologia e obstetrícia','#CFA4BB']
 ];
-cols.forEach(([n,t,c,,on])=>{if(on)products['c'+n]={name:'Coleção '+n+' · '+t,price:79.9,color:c}});
+cols.forEach(([n,t,c,,on])=>{if(on)products['c'+n]={name:'Coleção '+n+' · '+t,price:NaN,color:c}});
 document.getElementById('kitPrice').innerHTML=brl(products.kit.price)+'<small>no Pix · ou até 4x no cartão</small>';
 document.getElementById('cols').innerHTML=cols.map(([n,t,c,d,on])=>`<article class="col"><div class="top" style="background:${c}"><i></i>${n}<span>${on?'★':''}</span></div><div class="bd"><h3>${t}</h3><p>${d||'7 cartões · 14 assuntos'}</p><div class="row">${on?`<b>${brl(products['c'+n].price)}</b><button class="btn-o" data-add="c${n}">Adicionar</button>`:`<b style="font-size:15px;font-weight:500">Em breve</b><button class="soon" disabled>Avise-me no Insta</button>`}</div></div></article>`).join('');
 const ico={
@@ -443,7 +444,7 @@ function render(){
     const txt=`Pedido MedCard\n${summary()}\nSubtotal: ${brl(total())}\nFrete ${ship.opt.toUpperCase()} (${ship.uf}): ${brl(freight())}\nTotal: ${brl(grand())}\nPagamento: ${form.pay==='pix'?'Pix':'Cartão em até 4x'}\nNome: ${form.nome}\nWhatsApp: ${form.zap}\nCEP: ${ship.cep}\nEndereço: ${form.end}`;
     db.innerHTML=`<div class="done"><h3>Obrigada, ${esc(form.nome.split(' ')[0])}!</h3><p>Seu pedido está reservado. Falta só pagar para confirmar a sua vaga na pré-venda.</p><pre id="ordTxt"></pre></div>`;
     $('ordTxt').textContent=txt;
-    df.innerHTML=`<a class="btn btn-c" href="${payUrl(grand())}">Pagar ${brl(grand())} na InfinitePay</a><p style="font-size:14px;color:var(--sub)">Pix ou cartão em até 4x, na página segura da InfinitePay. Já inclui o frete. Depois, mande o resumo no Instagram @usemedcard.</p>`+`<button class="btn-l" id="copyOrd">Copiar resumo do pedido</button><button class="btn-o" id="newOrd">Fazer outro pedido</button>`;
+    df.innerHTML=(isNaN(grand())?`<a class="btn btn-c" href="https://ig.me/m/usemedcard">Enviar pedido pelo Instagram</a><p style="font-size:14px;color:var(--sub)">Os valores da pré-venda saem em breve. Copie o resumo e mande no Instagram @usemedcard para garantir a sua vaga.</p>`:`<a class="btn btn-c" href="${payUrl(grand())}">Pagar ${brl(grand())} na InfinitePay</a><p style="font-size:14px;color:var(--sub)">Pix ou cartão em até 4x, na página segura da InfinitePay. Já inclui o frete. Depois, mande o resumo no Instagram @usemedcard.</p>`)+`<button class="btn-l" id="copyOrd">Copiar resumo do pedido</button><button class="btn-o" id="newOrd">Fazer outro pedido</button>`;
     return;
   }
   if(!count()){
